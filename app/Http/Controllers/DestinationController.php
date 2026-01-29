@@ -34,7 +34,7 @@ class DestinationController extends Controller
 
     public function index()
     {
-        $data = Destination::all(); 
+        $data = Destination::latest()->get();
        return view('destinations_list',['destinations'=>$data]);
 
     }

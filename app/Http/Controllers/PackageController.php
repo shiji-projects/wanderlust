@@ -38,6 +38,7 @@ class PackageController extends Controller
     public function index()
     {
         $data = Package::all(); 
+        $data = Package::latest()->get(); // uses created_at by default
        return view('packages_list',['packages'=>$data]);
     }
 
